@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Aboutrika | The Prince of Hearts</title>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- English Fonts: Playfair Display (Serif) & Inter (Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Arabic Fonts: Amiri (Serif) & Cairo (Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #050505;
+            --bg-alt: #0a0a0a;
+            --bg-panel: #111111;
+            --text-main: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --gold-light: #fcf6ba;
+            --gold-main: #d4af37;
+            --gold-dark: #b38728;
+            --gold-gradient: linear-gradient(45deg, var(--gold-dark), var(--gold-light), var(--gold-main));
+            --shadow-glow: 0 0 30px rgba(212, 175, 55, 0.15);
+            --transition-slow: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            --transition-fast: 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #050505 70%);
+        }
+
+        /* --- TYPOGRAPHY & LANGUAGE SYSTEM --- */
+        /* Default English */
+        body { font-family: 'Inter', sans-serif; }
+        .cinematic-font { font-family: 'Playfair Display', serif; }
+        
+        /* Arabic Override */
+        html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
+        html[lang="ar"] .cinematic-font { font-family: 'Amiri', serif; }
+
+        .ar-text { display: none; }
+        .en-text { display: inline-block; }
+        html[lang="ar"] .ar-text { display: inline-block; }
+        html[lang="ar"] .en-text { display: none; }
+        
+        /* Block level texts */
+        div.ar-text, p.ar-text, h1.ar-text, h2.ar-text, h3.ar-text { display: none; }
+        div.en-text, p.en-text, h1.en-text, h2.en-text, h3.en-text { display: block; }
+        html[lang="ar"] div.ar-text, html[lang="ar"] p.ar-text, html[lang="ar"] h1.ar-text, html[lang="ar"] h2.ar-text, html[lang="ar"] h3.ar-text { display: block; }
+        html[lang="ar"] div.en-text, html[lang="ar"] p.en-text, html[lang="ar"] h1.en-text, html[lang="ar"] h2.en-text, html[lang="ar"] h3.en-text { display: none; }
+
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        /* --- CINEMATIC EFFECTS --- */
+        .film-grain {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 9999; opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .vignette {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 9998;
+            background: radial-gradient(circle, rgba(0,0,0,0) 50%, rgba(0,0,0,0.8) 100%);
+        }
+
+        /* --- LAYOUT & UTILITIES --- */
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+        .section-padding { padding: 120px 0; }
+        .text-center { text-align: center; }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all var(--transition-slow);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 20px 5%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition-fast);
+        }
+        
+        /* Logo visibility improvements */
+        .logo img { 
+            height: 65px; /* Increased size for better visibility */
+            border-radius: 4px; 
+            filter: brightness(1.6) contrast(1.4) drop-shadow(0 0 12px rgba(201, 162, 39, 0.6));
+            transition: var(--transition-fast);
+        }
+        .logo:hover img {
+            filter: brightness(1.8) contrast(1.5) drop-shadow(0 0 20px rgba(201, 162, 39, 0.9));
+        }
+        
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a {
+            color: var(--text-main); text-decoration: none; font-size: 0.9rem;
+            text-transform: uppercase; letter-spacing: 1px; transition: var(--transition-fast);
+        }
+        .nav-links a:hover { color: var(--gold-main); }
+        .lang-btn {
+            background: transparent; border: 1px solid var(--gold-main); color: var(--gold-main);
+            padding: 8px 16px; border-radius: 30px; cursor: pointer;
+            font-family: inherit; font-size: 0.9rem; transition: var(--transition-fast);
+        }
+        .lang-btn:hover { background: var(--gold-main); color: var(--bg-color); }
+
+        .menu-toggle { display: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; text-align: center; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1518605368461-1e1e38ce81ad?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            opacity: 0.3; filter: grayscale(80%) contrast(120%);
+            transform: scale(1.05); animation: slowZoom 20s infinite alternate;
+        }
+        @keyframes slowZoom { 0% { transform: scale(1.05); } 100% { transform: scale(1.15); } }
+        
+        .hero-content { position: relative; z-index: 2; max-width: 900px; padding: 0 20px; }
+        .hero-title { font-size: clamp(3rem, 8vw, 6rem); line-height: 1.1; margin-bottom: 10px; }
+        .hero-subtitle { font-size: clamp(1.5rem, 4vw, 2.5rem); margin-bottom: 30px; letter-spacing: 2px; }
+        .hero-desc { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 40px; max-width: 600px; margin-inline: auto; line-height: 1.6;}
+        
+        .btn-primary {
+            display: inline-block; padding: 15px 40px;
+            background: var(--gold-gradient); color: var(--bg-color);
+            text-decoration: none; font-weight: 600; font-size: 1.1rem;
+            border-radius: 4px; text-transform: uppercase; letter-spacing: 1px;
+            transition: var(--transition-fast); box-shadow: var(--shadow-glow);
+            border: none; cursor: pointer;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3); }
+
+        /* --- VIDEO TRAILER SECTION --- */
+        .trailer-section { background: var(--bg-alt); }
+        .video-wrapper {
+            position: relative; width: 100%; max-width: 1000px; margin: 0 auto;
+            border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            aspect-ratio: 16/9; background: #000;
+        }
+        .video-wrapper::before {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, transparent, var(--gold-dark), transparent);
+            z-index: -1; opacity: 0.5;
+        }
+        video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .play-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: var(--transition-fast); backdrop-filter: blur(2px);
+        }
+        .play-overlay:hover { background: rgba(0,0,0,0.2); }
+        .play-btn-circle {
+            width: 90px; height: 90px; border-radius: 50%;
+            background: rgba(255,255,255,0.1); border: 2px solid var(--gold-main);
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition-fast); box-shadow: var(--shadow-glow);
+        }
+        .play-overlay:hover .play-btn-circle { transform: scale(1.1); background: var(--gold-main); }
+        .play-icon {
+            width: 0; height: 0; border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent; border-left: 25px solid var(--gold-main);
+            margin-left: 8px; transition: var(--transition-fast);
+        }
+        .play-overlay:hover .play-icon { border-left-color: var(--bg-color); }
+
+        /* --- SECTIONS COMMON --- */
+        .section-title {
+            font-size: 3rem; text-align: center; margin-bottom: 60px;
+            position: relative; padding-bottom: 20px;
+        }
+        .section-title::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 60px; height: 2px; background: var(--gold-gradient);
+        }
+
+        /* --- BIOGRAPHY GRID --- */
+        .bio-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; margin-top: 40px;
+        }
+        .bio-card {
+            background: var(--bg-panel); padding: 40px 30px; border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05); transition: var(--transition-fast);
+            position: relative; overflow: hidden;
+        }
+        .bio-card:hover { transform: translateY(-10px); border-color: rgba(212, 175, 55, 0.3); }
+        .bio-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+            background: var(--gold-gradient); opacity: 0; transition: var(--transition-fast);
+        }
+        .bio-card:hover::before { opacity: 1; }
+        .bio-label { color: var(--gold-main); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 1px;}
+        .bio-value { font-size: 1.2rem; line-height: 1.5; }
+        .bio-value ul { list-style: none; margin-top: 10px; }
+        .bio-value li { margin-bottom: 5px; color: var(--text-muted); }
+
+        /* --- TIMELINE (CAREER) --- */
+        .timeline { position: relative; max-width: 1000px; margin: 0 auto; }
+        .timeline::after {
+            content: ''; position: absolute; width: 2px; background: rgba(255,255,255,0.1);
+            top: 0; bottom: 0; left: 50%; margin-left: -1px;
+        }
+        .timeline-item { padding: 10px 40px; position: relative; width: 50%; box-sizing: border-box; margin-bottom: 60px; }
+        .timeline-item:nth-child(odd) { left: 0; text-align: right; }
+        .timeline-item:nth-child(even) { left: 50%; }
+        html[lang="ar"] .timeline-item:nth-child(odd) { text-align: left; }
+        
+        .timeline-item::after {
+            content: ''; position: absolute; width: 20px; height: 20px;
+            background: var(--bg-color); border: 4px solid var(--gold-main);
+            border-radius: 50%; top: 15px; z-index: 1;
+        }
+        .timeline-item:nth-child(odd)::after { right: -10px; }
+        .timeline-item:nth-child(even)::after { left: -10px; }
+        
+        .timeline-content {
+            padding: 30px; background: var(--bg-panel); border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            transition: var(--transition-fast);
+        }
+        .timeline-content:hover { border-color: rgba(212, 175, 55, 0.4); box-shadow: var(--shadow-glow); }
+        .time-date { color: var(--gold-main); font-weight: bold; margin-bottom: 10px; display: block; }
+        .timeline-content h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        .timeline-content p, .timeline-content ul { color: var(--text-muted); line-height: 1.6; }
+        .timeline-content ul { padding-inline-start: 20px; margin-top: 10px; }
+
+        /* --- STATISTICS COUNTERS --- */
+        .stats-section { background: linear-gradient(rgba(5,5,5,0.9), rgba(5,5,5,0.9)), url('https://images.unsplash.com/photo-1556056504-5c7696c4c28d?auto=format&fit=crop&q=80&w=2000') center/cover fixed; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: center; }
+        .stat-item { padding: 30px; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); border-radius: 8px; border-bottom: 3px solid var(--gold-main); }
+        .stat-num { font-size: 4rem; font-weight: 700; background: var(--gold-gradient); -webkit-background-clip: text; color: transparent; margin-bottom: 10px; display: inline-block;}
+        .stat-label { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-main); }
+
+        /* --- AWARDS CARDS --- */
+        .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .award-card {
+            background: linear-gradient(145deg, #151515, #0a0a0a);
+            padding: 40px; border-radius: 12px; text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.1); position: relative;
+        }
+        .award-icon { font-size: 3rem; margin-bottom: 20px; color: var(--gold-main); }
+        .award-card h3 { font-size: 1.5rem; margin-bottom: 15px; height: 60px; display: flex; align-items: center; justify-content: center; }
+        .award-years { color: var(--gold-main); font-size: 1.2rem; font-weight: bold; }
+
+        /* --- HUMANITARIAN IMPACT --- */
+        .impact-section { background: var(--bg-alt); }
+        .impact-content { max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.2rem; line-height: 1.8; color: var(--text-muted); }
+        .impact-highlight {
+            font-size: 2rem; color: var(--text-main); margin: 40px 0; padding: 40px;
+            background: var(--bg-panel); border-left: 4px solid var(--gold-main);
+            border-right: 4px solid var(--gold-main); font-style: italic;
+        }
+
+        /* --- QUOTES --- */
+        .quotes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .quote-card {
+            padding: 40px; background: var(--bg-panel); border-radius: 8px;
+            position: relative; border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .quote-icon { position: absolute; top: -20px; left: 40px; font-size: 40px; color: var(--gold-main); background: var(--bg-color); padding: 0 10px; line-height: 1; }
+        html[lang="ar"] .quote-icon { left: auto; right: 40px; transform: scaleX(-1); }
+        .quote-text { font-size: 1.2rem; font-style: italic; margin-bottom: 20px; color: var(--text-muted); line-height: 1.7; }
+        .quote-author { font-weight: bold; color: var(--gold-main); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- SOCIAL MEDIA --- */
+        .social-section { text-align: center; padding-bottom: 60px; }
+        .social-links { display: flex; justify-content: center; gap: 30px; margin-top: 40px; }
+        .social-btn {
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg-panel); border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition-fast); text-decoration: none;
+        }
+        .social-btn svg { width: 24px; height: 24px; fill: var(--text-main); transition: var(--transition-fast); }
+        .social-btn:hover { background: var(--gold-main); border-color: var(--gold-main); transform: translateY(-5px); box-shadow: var(--shadow-glow); }
+        .social-btn:hover svg { fill: var(--bg-color); }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center; padding: 30px 20px; background: #000;
+            border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; color: var(--text-muted);
+            direction: rtl; /* Always RTL as requested text is Arabic */
+            font-family: 'Cairo', sans-serif;
+        }
+        footer p { margin-bottom: 5px; }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 1024px) {
+            .timeline::after { left: 40px; }
+            .timeline-item { width: 100%; padding-left: 90px; padding-right: 20px; text-align: left !important; }
+            html[lang="ar"] .timeline::after { left: auto; right: 40px; }
+            html[lang="ar"] .timeline-item { padding-left: 20px; padding-right: 90px; text-align: right !important; }
+            .timeline-item:nth-child(even), .timeline-item:nth-child(odd) { left: 0; }
+            .timeline-item:nth-child(odd)::after, .timeline-item:nth-child(even)::after { left: 30px; right: auto; }
+            html[lang="ar"] .timeline-item:nth-child(odd)::after, html[lang="ar"] .timeline-item:nth-child(even)::after { right: 30px; left: auto; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed; top: 0; left: -100%; width: 250px; height: 100vh;
+                background: #050505; flex-direction: column; padding: 100px 30px;
+                transition: var(--transition-fast); border-right: 1px solid rgba(212,175,55,0.2);
+            }
+            html[lang="ar"] .nav-links { left: auto; right: -100%; border-right: none; border-left: 1px solid rgba(212,175,55,0.2); }
+            .nav-links.active { left: 0; }
+            html[lang="ar"] .nav-links.active { right: 0; left: auto; }
+            .menu-toggle { display: block; }
+            .hero-title { font-size: 2.5rem; }
+            .section-padding { padding: 80px 0; }
+            .stat-num { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cinematic Overlays -->
+    <div class="film-grain"></div>
+    <div class="vignette"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <img src="https://i.postimg.cc/9Qm8mmV4/trykt.jpg" alt="Aboutrika Logo">
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home" class="en-text">Home</a><a href="#home" class="ar-text">الرئيسية</a></li>
+            <li><a href="#biography" class="en-text">Biography</a><a href="#biography" class="ar-text">السيرة الذاتية</a></li>
+            <li><a href="#career" class="en-text">Career</a><a href="#career" class="ar-text">المسيرة</a></li>
+            <li><a href="#statistics" class="en-text">Statistics</a><a href="#statistics" class="ar-text">إحصائيات</a></li>
+            <li><a href="#awards" class="en-text">Awards</a><a href="#awards" class="ar-text">الإنجازات</a></li>
+            <li><a href="#impact" class="en-text">Impact</a><a href="#impact" class="ar-text">التأثير</a></li>
+            <li><a href="#quotes" class="en-text">Quotes</a><a href="#quotes" class="ar-text">أقوال</a></li>
+        </ul>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <button class="lang-btn" onclick="toggleLanguage()">عربي / EN</button>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content reveal">
+            <h1 class="hero-title cinematic-font gold-text en-text">Mohamed Aboutrika</h1>
+            <h1 class="hero-title cinematic-font gold-text ar-text">محمد أبو تريكة</h1>
+            
+            <h2 class="hero-subtitle en-text">Prince of Hearts</h2>
+            <h2 class="hero-subtitle ar-text">أمير القلوب</h2>
+            
+            <p class="hero-desc en-text">One of the greatest legends in African and Arab football history. A symbol of skill, ethics, and humanitarianism.</p>
+            <p class="hero-desc ar-text">أحد أعظم الأساطير في تاريخ كرة القدم الأفريقية والعربية. رمز للمهارة والأخلاق والإنسانية.</p>
+            
+            <!-- Unified Button with Dynamic Text -->
+            <a href="#trailer" class="btn-primary">
+                <span class="en-text">The Magico</span>
+                <span class="ar-text">الماجيكو</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Trailer Section -->
+    <section id="trailer" class="trailer-section section-padding">
+        <div class="container reveal">
+            <div class="video-wrapper">
+                <video id="main-video" src="./trailer.mp4" poster="https://images.unsplash.com/photo-1574629810360-7efbb1925536?auto=format&fit=crop&q=80&w=2000" playsinline></video>
+                <div class="play-overlay" id="play-btn" onclick="playVideo()">
+                    <div class="play-btn-circle">
+                        <div class="play-icon"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Biography Section -->
+    <section id="biography" class="section-padding">
+        <div class="container">
+            <h2 class="section-title cinematic-font en-text">The Man Behind the Legend</h2>
+            <h2 class="section-title cinematic-font ar-text">الرجل خلف الأسطورة</h2>
+            
+            <div class="bio-grid reveal">
+                <div class="bio-card">
+                    <div class="bio-label en-text">Full Name</div>
+                    <div class="bio-label ar-text">الاسم الكامل</div>
+                    <div class="bio-value cinematic-font en-text">Mohamed Mohamed Mohamed Aboutrika</div>
+                    <div class="bio-value cinematic-font ar-text">محمد محمد محمد أبو تريكة</div>
+                </div>
+                <div class="bio-card">
+                    <div class="bio-label en-text">Born</div>
+                    <div class="bio-label ar-text">تاريخ ومحل الميلاد</div>
+                    <div class="bio-value en-text">7 November 1978<br>Nahya – Giza – Egypt</div>
+                    <div class="bio-value ar-text">7 نوفمبر 1978<br>ناهيا – الجيزة – مصر</div>
+                </div>
+                <div class="bio-card">
+                    <div class="bio-label en-text">Nicknames</div>
+                    <div class="bio-label ar-text">الألقاب</div>
+                    <div class="bio-value en-text">
+                        <ul>
+                            <li>The Magician</li>
+                            <li>Prince of Hearts</li>
+                            <li>Arab Zidane</li>
+                            <li>Merchant of Happiness</li>
+                        </ul>
+                    </div>
+                    <div class="bio-value ar-text">
+                        <ul>
+                            <li>الماجيكو</li>
+                            <li>أمير القلوب</li>
+                            <li>زيدان العرب</li>
+                            <li>تاجر السعادة</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bio-card">
+                    <div class="bio-label en-text">Education & Family</div>
+                    <div class="bio-label ar-text">التعليم والأسرة</div>
+                    <div class="bio-value en-text">
+                        Bachelor of Arts, Cairo University.<br>
+                        Married with children: Ahmed, Seif, Roaa, Mawadda, Sedra.
+                    </div>
+                    <div class="bio-value ar-text">
+                        ليسانس الآداب، جامعة القاهرة.<br>
+                        متزوج ولديه: أحمد، سيف، رؤى، مودة، سدرة.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Timeline Section -->
+    <section id="career" class="section-padding" style="background: var(--bg-alt);">
+        <div class="container">
+            <h2 class="section-title cinematic-font en-text">Legend of the Pitch</h2>
+            <h2 class="section-title cinematic-font ar-text">أسطورة الملاعب</h2>
+            
+            <div class="timeline">
+                <!-- Early Life -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <span class="time-date en-text">The Beginning</span>
+                        <span class="time-date ar-text">البدايات</span>
+                        <h3 class="cinematic-font en-text">Early Life in Nahya</h3>
+                        <h3 class="cinematic-font ar-text">الطفولة في ناهيا</h3>
+                        <p class="en-text">Raised in the humble village of Nahya, young Mohamed worked in a brick factory to support his family. He honed his skills playing street football and local Ramadan tournaments before joining the Tersana youth academy at age 12.</p>
+                        <p class="ar-text">نشأ في قرية ناهيا المتواضعة، وعمل في مصنع للطوب في طفولته لمساعدة أسرته. صقل مهاراته في كرة القدم بالشارع والدورات الرمضانية قبل الانضمام لقطاع الناشئين بنادي الترسانة في سن 12.</p>
+                    </div>
+                </div>
+
+                <!-- Tersana -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <span class="time-date">1990 - 2003</span>
+                        <h3 class="cinematic-font en-text">Tersana Club Era</h3>
+                        <h3 class="cinematic-font ar-text">فترة نادي الترسانة</h3>
+                        <p class="en-text">Debuting for the first team at 18, he led Tersana to promotion to the Premier League as the top scorer. His legendary ethics shone early when he refused a salary increase unless his teammates were also rewarded.</p>
+                        <p class="ar-text">شارك مع الفريق الأول في سن 18، وقاد الترسانة للصعود للدوري الممتاز كهدّاف للبطولة. تجلت أخلاقه مبكراً حين رفض زيادة راتبه إلا إذا تمت زيادة رواتب زملائه في الفريق.</p>
+                    </div>
+                </div>
+
+                <!-- Al Ahly -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <span class="time-date">2004 - 2013</span>
+                        <h3 class="cinematic-font en-text">Al Ahly Golden Era</h3>
+                        <h3 class="cinematic-font ar-text">الحقبة الذهبية مع الأهلي</h3>
+                        <div class="en-text">
+                            <p>Transferred to Al Ahly in January 2004, becoming the club's most influential player.</p>
+                            <ul>
+                                <li>7 Egyptian League titles</li>
+                                <li>5 CAF Champions League titles</li>
+                                <li>Scored the legendary 91st-minute goal against CS Sfaxien (2006 CAF Final)</li>
+                                <li>Bronze Medal & Top Scorer (3 goals) at the 2006 FIFA Club World Cup</li>
+                            </ul>
+                        </div>
+                        <div class="ar-text">
+                            <p>انتقل للأهلي في يناير 2004 ليصبح اللاعب الأكثر تأثيراً في تاريخ النادي.</p>
+                            <ul>
+                                <li>7 ألقاب دوري مصري</li>
+                                <li>5 ألقاب دوري أبطال أفريقيا</li>
+                                <li>صاحب الهدف الأسطوري في الدقيقة 91 ضد الصفاقسي في نهائي 2006</li>
+                                <li>برونزية وهدّاف كأس العالم للأندية 2006 برصيد 3 أهداف</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- International -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <span class="time-date">2001 - 2013</span>
+                        <h3 class="cinematic-font en-text">International Glory</h3>
+                        <h3 class="cinematic-font ar-text">المجد الدولي</h3>
+                        <div class="en-text">
+                            <p>Represented Egypt in 100 matches, scoring 38 goals.</p>
+                            <ul>
+                                <li>Won AFCON 2006 and 2008 (Scored the winning goal in the 2008 final).</li>
+                                <li>Historic performances at the 2009 Confederations Cup against Brazil and Italy.</li>
+                                <li>Captained Egypt at London 2012 Olympics, scoring against Brazil and Belarus.</li>
+                            </ul>
+                        </div>
+                        <div class="ar-text">
+                            <p>مثل منتخب مصر في 100 مباراة دولية وسجل 38 هدفاً.</p>
+                            <ul>
+                                <li>بطل كأس أمم أفريقيا 2006 و 2008 (سجل هدف الفوز في نهائي 2008).</li>
+                                <li>أداء تاريخي في كأس القارات 2009 ضد البرازيل وإيطاليا.</li>
+                                <li>قائد المنتخب الأولمبي في أولمبياد لندن 2012، وسجل ضد البرازيل وبيلاروسيا.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Baniyas & Retirement -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <span class="time-date">2013 - Present</span>
+                        <h3 class="cinematic-font en-text">Baniyas & Post Retirement</h3>
+                        <h3 class="cinematic-font ar-text">بني ياس وما بعد الاعتزال</h3>
+                        <p class="en-text">Led UAE's Baniyas to the GCC Champions League title with a dramatic 95th-minute semi-final goal. Retired in December 2013. Today, he is one of the most respected football analysts in the Arab world with beIN Sports.</p>
+                        <p class="ar-text">قاد بني ياس الإماراتي للفوز ببطولة الأندية الخليجية بهدف درامي في الدقيقة 95. اعتزل في ديسمبر 2013. يعمل حالياً كمحلل رياضي في قنوات beIN Sports ويعد الأبرز والأكثر احتراماً في الوطن العربي.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="statistics" class="stats-section section-padding">
+        <div class="container">
+            <h2 class="section-title cinematic-font en-text">By The Numbers</h2>
+            <h2 class="section-title cinematic-font ar-text">بلغة الأرقام</h2>
+            <div class="stats-grid reveal" id="counter-wrap">
+                <div class="stat-item">
+                    <div class="stat-num counter" data-target="33">0</div>
+                    <div class="stat-label en-text">CAF CL Goals</div>
+                    <div class="stat-label ar-text">أهداف دوري أبطال أفريقيا</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num counter" data-target="100">0</div>
+                    <div class="stat-label en-text">National Caps</div>
+                    <div class="stat-label ar-text">مباراة دولية</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num counter" data-target="156">0</div>
+                    <div class="stat-label en-text">Al Ahly Goals</div>
+                    <div class="stat-label ar-text">هدف مع الأهلي</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num counter" data-target="362">0</div>
+                    <div class="stat-label en-text">Club Appearances</div>
+                    <div class="stat-label ar-text">مشاركة مع الأندية</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num counter" data-target="14">0</div>
+                    <div class="stat-label en-text">WC Qualifiers Goals</div>
+                    <div class="stat-label ar-text">هدف في تصفيات المونديال</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards" class="section-padding">
+        <div class="container">
+            <h2 class="section-title cinematic-font en-text">Individual Glory</h2>
+            <h2 class="section-title cinematic-font ar-text">الأمجاد الفردية</h2>
+            
+            <div class="awards-grid reveal">
+                <div class="award-card">
+                    <div class="award-icon">🏆</div>
+                    <h3 class="cinematic-font en-text">CAF African Player of the Year (Inside Africa)</h3>
+                    <h3 class="cinematic-font ar-text">أفضل لاعب داخل قارة أفريقيا</h3>
+                    <div class="award-years">2006, 2008, 2012, 2013</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">⭐</div>
+                    <h3 class="cinematic-font en-text">BBC African Footballer of the Year</h3>
+                    <h3 class="cinematic-font ar-text">أفضل لاعب أفريقي (BBC)</h3>
+                    <div class="award-years">2008</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">👑</div>
+                    <h3 class="cinematic-font en-text">Best Egyptian Player</h3>
+                    <h3 class="cinematic-font ar-text">أفضل لاعب مصري</h3>
+                    <div class="award-years">2004 - 2008</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Humanitarian Impact -->
+    <section id="impact" class="impact-section section-padding">
+        <div class="container reveal">
+            <h2 class="section-title cinematic-font en-text">Beyond Football</h2>
+            <h2 class="section-title cinematic-font ar-text">أبعد من كرة القدم</h2>
+            
+            <div class="impact-content">
+                <p class="en-text">Mohamed Aboutrika’s legacy extends far beyond the pitch. He is widely recognized for his unwavering humanitarian efforts and strong moral stances.</p>
+                <p class="ar-text">يمتد إرث محمد أبو تريكة إلى ما هو أبعد من المستطيل الأخضر. عُرف بمواقفه الإنسانية الثابتة وأخلاقه الرفيعة التي جعلته أيقونة للشباب العربي.</p>
+                
+                <div class="impact-highlight en-text">
+                    "Sympathize with Gaza" (2008)<br>
+                    <span style="font-size: 1.2rem; display:block; margin-top: 15px; color: var(--text-muted);">Revealing a message of solidarity during the Africa Cup of Nations.</span>
+                </div>
+                <div class="impact-highlight ar-text" style="font-family: 'Amiri', serif;">
+                    "تعاطفوا مع غزة" (2008)<br>
+                    <span style="font-size: 1.2rem; display:block; margin-top: 15px; color: var(--text-muted); font-family: 'Cairo', sans-serif;">رسالة التضامن الخالدة خلال كأس الأمم الأفريقية.</span>
+                </div>
+
+                <div class="en-text text-center">
+                    <ul style="list-style: none; display: inline-block; text-align: left;">
+                        <li style="margin-bottom: 10px;">• Stood fiercely by the families of the Port Said victims.</li>
+                        <li style="margin-bottom: 10px;">• Served as an Ambassador for the UN World Food Programme.</li>
+                        <li style="margin-bottom: 10px;">• Funded the building of mosques in Ghana and Rwanda.</li>
+                        <li style="margin-bottom: 10px;">• Quietly supported countless families in need across Egypt.</li>
+                    </ul>
+                </div>
+                <div class="ar-text text-center">
+                    <ul style="list-style: none; display: inline-block; text-align: right;">
+                        <li style="margin-bottom: 10px;">• الوقوف بجانب أسر شهداء النادي الأهلي في بورسعيد.</li>
+                        <li style="margin-bottom: 10px;">• سفير لبرنامج الأغذية العالمي التابع للأمم المتحدة لمحاربة الفقر.</li>
+                        <li style="margin-bottom: 10px;">• المساهمة في بناء مساجد في غانا ورواندا.</li>
+                        <li style="margin-bottom: 10px;">• الدعم المستمر والخفي للفقراء والمحتاجين في مصر.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quotes Section -->
+    <section id="quotes" class="section-padding">
+        <div class="container">
+            <h2 class="section-title cinematic-font en-text">What Legends Say</h2>
+            <h2 class="section-title cinematic-font ar-text">ماذا قالت الأساطير</h2>
+            
+            <div class="quotes-grid reveal">
+                <div class="quote-card">
+                    <div class="quote-icon">"</div>
+                    <div class="quote-text en-text">Aboutrika is one of the greatest African legends who never received the recognition he deserved in Europe.</div>
+                    <div class="quote-text ar-text">أبو تريكة هو أحد أعظم الأساطير الأفريقية الذين لم ينالوا التقدير الذي يستحقونه في أوروبا.</div>
+                    <div class="quote-author en-text">Didier Drogba</div>
+                    <div class="quote-author ar-text">ديدييه دروجبا</div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-icon">"</div>
+                    <div class="quote-text en-text">I know Aboutrika well. A very skillful player who could easily adapt to European football.</div>
+                    <div class="quote-text ar-text">أعرف أبو تريكة جيداً. لاعب ماهر جداً وكان بإمكانه التكيف بسهولة مع كرة القدم الأوروبية.</div>
+                    <div class="quote-author en-text">José Mourinho</div>
+                    <div class="quote-author ar-text">جوزيه مورينيو</div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-icon">"</div>
+                    <div class="quote-text en-text">Mohamed Aboutrika is an exceptional player. One of the best Arab players I have ever seen.</div>
+                    <div class="quote-text ar-text">محمد أبو تريكة لاعب استثنائي. من أفضل اللاعبين العرب الذين رأيتهم في حياتي.</div>
+                    <div class="quote-author en-text">Xavi Hernández</div>
+                    <div class="quote-author ar-text">تشافي هيرنانديز</div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-icon">"</div>
+                    <div class="quote-text en-text">I always watched Aboutrika closely and tried to learn from him.</div>
+                    <div class="quote-text ar-text">كنت دائماً أراقب أبو تريكة عن كثب وأحاول التعلم منه.</div>
+                    <div class="quote-author en-text">Mohamed Salah</div>
+                    <div class="quote-author ar-text">محمد صلاح</div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-icon">"</div>
+                    <div class="quote-text en-text">If Aboutrika were Brazilian, he would be considered one of the best players in the world.</div>
+                    <div class="quote-text ar-text">لو كان أبو تريكة برازيلياً، لتم اعتباره أحد أفضل اللاعبين في العالم.</div>
+                    <div class="quote-author en-text">El Hadji Diouf</div>
+                    <div class="quote-author ar-text">الحاج ضيوف</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-section section-padding reveal">
+        <div class="container">
+            <h2 class="cinematic-font en-text" style="font-size: 2.5rem; margin-bottom: 20px;">Connect with the Legend</h2>
+            <h2 class="cinematic-font ar-text" style="font-size: 2.5rem; margin-bottom: 20px;">تواصل مع الأسطورة</h2>
+            <div class="social-links">
+                <a href="https://facebook.com/trikaofficial" target="_blank" class="social-btn">
+                    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+                <a href="https://instagram.com/aboutrikamohammed" target="_blank" class="social-btn">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="https://x.com/trikaofficial" target="_blank" class="social-btn">
+                    <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exact Footer Requirement -->
+    <footer>
+        <div class="container">
+            <p>تم التصميم والتطوير بواسطة</p>
+            <p>حمزة عباس | Full Mark Work</p>
+            <p style="letter-spacing: 2px;">01551190990</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // --- 1. Language Toggle Logic ---
+        function toggleLanguage() {
+            const htmlElement = document.documentElement;
+            const currentLang = htmlElement.getAttribute('lang');
+            const newLang = currentLang === 'en' ? 'ar' : 'en';
+            
+            htmlElement.setAttribute('lang', newLang);
+            htmlElement.setAttribute('dir', newLang === 'ar' ? 'rtl' : 'ltr');
+        }
+
+        // --- 2. Mobile Menu Toggle ---
+        function toggleMenu() {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-links').classList.remove('active');
+            });
+        });
+
+        // --- 3. Scroll Reveal Animations ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                
+                // Trigger counter if it's the stats section
+                if (entry.target.id === 'counter-wrap') {
+                    startCounters();
+                }
+                
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => revealOnScroll.observe(el));
+
+        // --- 4. Counter Animation Logic ---
+        let countersStarted = false;
+        function startCounters() {
+            if (countersStarted) return;
+            countersStarted = true;
+            
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200; // lower = faster
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // --- 5. Video Player Logic ---
+        const video = document.getElementById('main-video');
+        const playBtn = document.getElementById('play-btn');
+
+        function playVideo() {
+            if (video.paused) {
+                video.play();
+                playBtn.style.opacity = '0';
+                playBtn.style.pointerEvents = 'none';
+                video.setAttribute('controls', 'controls'); // Show native controls once playing
+            }
+        }
+
+        // --- 6. Navbar Blur on Scroll ---
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(5, 5, 5, 0.95)';
+                nav.style.boxShadow = '0 5px 20px rgba(0,0,0,0.5)';
+            } else {
+                nav.style.background = 'rgba(5, 5, 5, 0.8)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
